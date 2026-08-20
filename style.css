@@ -1,0 +1,161 @@
+/* ==========================================================================
+   BIẾN DÙNG CHUNG - bảng màu MẶC ĐỊNH được coi là SÁNG (light)
+   ========================================================================== */
+:root {
+  --page-bg: #dedede;
+  --text-color: #1a1a1a;
+  --link-color: #000000;
+  --figure-bg: #ffffff;
+  --figure-border: #999999;
+  --figure-text: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Cuộn mượt khi bấm link "Lên đầu trang" - sẽ bị tắt trong
+   media query prefers-reduced-motion bên dưới */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   1. CHẾ ĐỘ XEM DI ĐỘNG (MOBILE FIRST) - KHÔNG CÓ MEDIA QUERY
+   ========================================================================== */
+body {
+  margin: 0;
+  padding: 0 12px 30px;
+  background-color: var(--page-bg);
+  color: var(--text-color);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  padding: 15px 0;
+}
+
+/* Lưới ảnh: MẶC ĐỊNH TRÊN DI ĐỘNG dùng MỘT CỘT, khoảng cách 10px
+   giữa cả hàng và cột (yêu cầu #4.1) */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 20px 0;
+  padding: 0;
+}
+
+figure {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  background-color: var(--figure-bg);
+  color: var(--figure-text);
+  border: 3px solid var(--figure-border);
+}
+
+/* Không dùng max-width trên ảnh (yêu cầu #6.1.1) */
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   2. CHẾ ĐỘ XEM MÁY TÍNH BẢNG - kích hoạt từ 772px
+   (chỉ khai báo những gì THAY ĐỔI so với di động, không lặp lại gap, display...)
+   ========================================================================== */
+@media (min-width: 772px) {
+  /* 5.1 Lưới hai cột */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 5.2 Bo tròn ảnh thành hình tròn */
+  figure img {
+    border-radius: 50%;
+  }
+
+  /* 5.3 Hình cuối cùng chiếm cả hai cột */
+  .grid figure:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* ==========================================================================
+   3. CHẾ ĐỘ XEM MÀN HÌNH LỚN - kích hoạt từ 992px
+   ========================================================================== */
+@media (min-width: 992px) {
+  /* 6.1 Cứ mỗi hình thứ ba thì chiếm cả hai cột */
+  .grid figure:nth-child(3n) {
+    grid-column: span 2;
+  }
+
+  /* 6.2 Bỏ bo tròn khỏi tất cả các hình (không dùng max-width) */
+  figure img {
+    border-radius: 0;
+  }
+}
+
+/* ==========================================================================
+   4. NGƯỜI DÙNG ƯU TIÊN GIẢM CHUYỂN ĐỘNG
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  /* 7.1 Xoá hành vi cuộn mượt */
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   5. NGƯỜI DÙNG DÙNG BẢNG MÀU TỐI (hệ thống ở chế độ dark)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  figure {
+    /* 8.1 Nền tối */
+    background-color: #1c1c1c;
+    /* 8.2 Chữ nhạt hơn (vàng) */
+    color: #ffd54f;
+    /* 8.3 Viền đen */
+    border-color: #000000;
+  }
+}
